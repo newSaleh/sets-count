@@ -12,7 +12,12 @@
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
-header{background:var(--pri);color:var(--onpri);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{background:var(--pri);color:var(--onpri);padding:calc(10px + env(safe-area-inset-top)) 16px 12px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.langs{display:flex;gap:6px;margin-bottom:10px;direction:ltr}
+.langs button{flex:1;min-height:40px;padding:6px 4px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:10px;font-size:1rem}
+.langs button[aria-pressed=true]{background:#fff;color:#14324a;border-color:#fff}
+:lang(ur) body{line-height:1.9}
 header h1{margin:0;font-size:1.25rem}
 header .sub{font-size:.85rem;opacity:.85}
 .count{text-align:center;line-height:1.1}
@@ -61,24 +66,31 @@ h2{font-size:1.1rem;margin:0 0 6px}
 </head>
 <body>
 <header>
-  <div><h1>جرد قطع الأطقم</h1><div class="sub">فرع التحلية (803) — نسخة تجريبية</div></div>
-  <div class="count"><b id="n">0</b><span>إدخال</span></div>
+  <div class="langs" id="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="ar" lang="ar">العربية</button>
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="ur" lang="ur">اردو</button>
+  </div>
+  <div class="hrow">
+    <div><h1 data-t="title"></h1><div class="sub" data-t="branch"></div></div>
+    <div class="count"><b id="n">0</b><span data-t="entries"></span></div>
+  </div>
 </header>
 <main>
   <div id="toast" role="status" hidden></div>
 
   <section id="home">
-    <button type="button" id="cam" class="big pri">📷 امسح باركود الطقم</button>
+    <button type="button" id="cam" class="big pri" data-t="cam"></button>
     <div class="row">
-      <input type="text" id="bc" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="أو بقارئ الباركود / اكتبه" aria-label="الباركود" style="flex:3">
-      <button type="button" id="bcgo">التالي</button>
+      <input type="text" id="bc" inputmode="numeric" autocomplete="off" enterkeyhint="go" data-ph="bcPh" data-al="bcLabel" style="flex:3">
+      <button type="button" id="bcgo" data-t="next"></button>
     </div>
     <div class="row">
-      <button type="button" id="photo">🖼 من صورة</button>
-      <button type="button" id="manual">✍️ إدخال يدوي</button>
+      <button type="button" id="photo" data-t="photo"></button>
+      <button type="button" id="manual" data-t="manual"></button>
     </div>
     <input type="file" id="file" accept="image/*" hidden>
-    <label class="chk"><input type="checkbox" id="again"> بعد الحفظ تُفتح الكاميرا للطقم التالي</label>
+    <label class="chk"><input type="checkbox" id="again"> <span data-t="again"></span></label>
     <div class="err" id="herr" role="alert"></div>
   </section>
 
@@ -86,30 +98,30 @@ h2{font-size:1.1rem;margin:0 0 6px}
     <div class="head" id="what"></div>
     <div class="warn" id="warn"></div>
     <div id="mfields">
-      <label for="sup">رقم التاجر</label><input type="text" id="sup" inputmode="numeric" autocomplete="off">
-      <label for="model">الموديل</label><input type="text" id="model" autocomplete="off" autocapitalize="characters" dir="auto">
-      <label for="price">السعر</label><input type="text" id="price" inputmode="decimal" autocomplete="off">
+      <label for="sup" data-t="sup"></label><input type="text" id="sup" inputmode="numeric" autocomplete="off">
+      <label for="model" data-t="model"></label><input type="text" id="model" autocomplete="off" autocapitalize="characters" dir="auto">
+      <label for="price" data-t="price"></label><input type="text" id="price" inputmode="decimal" autocomplete="off">
     </div>
-    <label>عدد القطع في الطقم</label>
+    <label data-t="qtyLabel"></label>
     <div class="qty" id="qty"></div>
-    <input type="text" id="qn" inputmode="numeric" autocomplete="off" placeholder="أو اكتب عددًا آخر" aria-label="عدد آخر" style="margin-top:8px">
+    <input type="text" id="qn" inputmode="numeric" autocomplete="off" data-ph="qnPh" data-al="qnLabel" style="margin-top:8px">
     <div class="err" id="eerr" role="alert"></div>
-    <button type="button" id="save" class="big save" style="margin-top:12px">✔ حفظ</button>
-    <button type="button" id="cancel" style="width:100%;margin-top:8px;border-color:var(--line)">إلغاء</button>
+    <button type="button" id="save" class="big save" style="margin-top:12px" data-t="save"></button>
+    <button type="button" id="cancel" style="width:100%;margin-top:8px;border-color:var(--line)" data-t="cancel"></button>
   </section>
 
   <section id="listbox">
-    <h2>آخر ما أُدخل</h2>
+    <h2 data-t="recent"></h2>
     <div id="list"></div>
     <button type="button" id="more" style="width:100%;border-color:var(--line)" hidden></button>
   </section>
 
   <section>
-    <button type="button" id="export" class="big pri">⬇️ تصدير Excel</button>
-    <div class="row"><button type="button" id="share">📤 إرسال الملف</button></div>
+    <button type="button" id="export" class="big pri" data-t="export"></button>
+    <div class="row"><button type="button" id="share" data-t="share"></button></div>
     <div class="err" id="xerr" role="alert"></div>
-    <div class="row"><button type="button" id="wipe" class="danger">🗑 مسح الكل</button></div>
-    <p class="note">الإدخالات محفوظة في هذا الجوال وفي هذا المتصفح فقط. صدّر ملف Excel أولًا بأول، ولا تفتح الرابط من داخل واتساب: افتحه في Safari أو Chrome.</p>
+    <div class="row"><button type="button" id="wipe" class="danger" data-t="wipe"></button></div>
+    <p class="note" data-t="foot"></p>
   </section>
 </main>
 
@@ -439,6 +451,201 @@ const $ = id => document.getElementById(id);
 const KEY = 'haram.sets.803.v1', PREF = 'haram.sets.803.again', PAGE = 30;
 const CODE_RE = /^[0-9]{12,16}$/;
 const QUICK = [2, 3, 4, 6];
+// لغة الواجهة فقط؛ ملف Excel يبقى بالعربية دائمًا (نفس الأعمدة للمبرمجين وللدمج)
+const LKEY = 'haram.sets.803.lang';
+const TXT = {
+"ar": {
+"title": "جرد قطع الأطقم",
+"branch": "فرع التحلية (803)",
+"entries": "إدخال",
+"cam": "📷 امسح باركود الطقم",
+"bcPh": "أو بقارئ الباركود / اكتبه",
+"bcLabel": "الباركود",
+"next": "التالي",
+"photo": "🖼 من صورة",
+"manual": "✍️ إدخال يدوي",
+"again": "بعد الحفظ تُفتح الكاميرا للطقم التالي",
+"sup": "رقم التاجر",
+"model": "الموديل",
+"price": "السعر",
+"qtyLabel": "عدد القطع في الطقم",
+"qnPh": "أو اكتب عددًا آخر",
+"qnLabel": "عدد آخر",
+"save": "✔ حفظ",
+"cancel": "إلغاء",
+"recent": "آخر ما أُدخل",
+"export": "⬇️ تصدير Excel",
+"share": "📤 إرسال الملف",
+"wipe": "🗑 مسح الكل",
+"foot": "الإدخالات محفوظة في هذا الجوال وفي هذا المتصفح فقط. صدّر ملف Excel أولًا بأول، ولا تفتح الرابط من داخل واتساب: افتحه في Safari أو Chrome.",
+"editManual": "تعديل إدخال يدوي",
+"newManual": "إدخال يدوي",
+"badCode": "⚠️ «{x}» ليس باركودًا صحيحًا (المتوقع 15 رقمًا). أعد المسح.",
+"already": "⚠️ سبق إدخاله: {p} ({time}). غيّر العدد ثم احفظ، أو اضغط إلغاء.",
+"not99": "تنبيه: هذا الباركود لا ينتهي بـ 99 — تأكد أنه طقم.",
+"needSup": "اكتب رقم التاجر (أرقام)",
+"needModel": "اكتب الموديل",
+"needPrice": "اكتب السعر (رقم أكبر من صفر)",
+"needQty": "اختر عدد القطع أو اكتبه (من 1 إلى 99)",
+"sameRow": "يوجد سطر آخر بنفس التاجر والموديل والسعر ({p})",
+"manualDup": "⚠️ سبق إدخال هذا الموديل: {p}. اضغط «حفظ» مرة ثانية لتعديله إلى {q}، بلا تكرار السطر.",
+"storeFail": "تعذّر الحفظ في الجوال (الذاكرة ممتلئة أو التصفح خاص). لم يُحفظ شيء.",
+"saved": "✔ حُفظ: {p} — {label}",
+"savedPrev": "✔ حُفظ السابق: {p}",
+"noCam": "الكاميرا غير متاحة في هذا المتصفح. افتح الرابط في Safari أو Chrome.",
+"aim": "ضع الباركود داخل الإطار أفقيًا، وقرّب الجوال حتى يظهر واضحًا",
+"closeCam": "إغلاق الكاميرا",
+"timeout": "لم يُقرأ الباركود. قرّب الجوال وحسّن الإضاءة، أو استعمل «إدخال يدوي».",
+"camDenied": "اسمح باستخدام الكاميرا لهذا الموقع من إعدادات الجوال",
+"camFail": "تعذّر تشغيل الكاميرا",
+"reading": "⏳ جارٍ القراءة…",
+"photoFail": "لم يُقرأ الباركود من الصورة. صوّره أقرب وأوضح بلا لمعان، أو استعمل «إدخال يدوي».",
+"photoOpen": "تعذّر فتح الصورة",
+"empty": "لا توجد إدخالات بعد. ابدأ بمسح أول طقم.",
+"merchant": "تاجر",
+"sar": "ريال",
+"howScan": "مسح",
+"howManual": "يدوي",
+"edit": "تعديل",
+"del": "حذف",
+"confirmDel": "حذف هذا الإدخال؟",
+"more": "عرض المزيد ({n})",
+"noExport": "⚠️ لا توجد إدخالات للتصدير",
+"noXlsx": "⚠️ لم تُحمَّل أداة Excel. تأكد من الإنترنت ثم أعد فتح الصفحة (إدخالاتك محفوظة).",
+"shareFail": "⚠️ تعذّر الإرسال. استعمل «تصدير Excel» ثم أرسل الملف.",
+"confirmWipe": "مسح كل الإدخالات ({n}) من هذا الجوال؟\nلا يمكن استرجاعها. صدّر ملف Excel أولًا إن لم تفعل.",
+"wiped": "مُسحت كل الإدخالات"
+},
+"en": {
+"title": "Set Pieces Count",
+"branch": "Al Tahlia Branch (803)",
+"entries": "entries",
+"cam": "📷 Scan the set barcode",
+"bcPh": "Reader or type",
+"bcLabel": "Barcode",
+"next": "Next",
+"photo": "🖼 From a photo",
+"manual": "✍️ Manual entry",
+"again": "Open the camera for the next set after saving",
+"sup": "Supplier number",
+"model": "Model",
+"price": "Price",
+"qtyLabel": "Pieces in the set",
+"qnPh": "Or type another number",
+"qnLabel": "Other number",
+"save": "✔ Save",
+"cancel": "Cancel",
+"recent": "Recent entries",
+"export": "⬇️ Export Excel",
+"share": "📤 Send the file",
+"wipe": "🗑 Delete all",
+"foot": "Entries are saved only on this phone, in this browser. Export the Excel file regularly. Do not open the link inside WhatsApp: open it in Safari or Chrome.",
+"editManual": "Edit manual entry",
+"newManual": "Manual entry",
+"badCode": "⚠️ “{x}” is not a valid barcode (15 digits expected). Scan again.",
+"already": "⚠️ Already entered: {p} ({time}). Change the number and save, or press Cancel.",
+"not99": "Note: this barcode does not end in 99. Make sure it is a set.",
+"needSup": "Enter the supplier number (digits)",
+"needModel": "Enter the model",
+"needPrice": "Enter the price (greater than zero)",
+"needQty": "Choose or type the number of pieces (1 to 99)",
+"sameRow": "Another line has the same supplier, model and price ({p})",
+"manualDup": "⚠️ This model was already entered: {p}. Press Save again to change it to {q}; no new line is added.",
+"storeFail": "Could not save on the phone (storage full or private browsing). Nothing was saved.",
+"saved": "✔ Saved: {p} — {label}",
+"savedPrev": "✔ Previous one saved: {p}",
+"noCam": "The camera is not available in this browser. Open the link in Safari or Chrome.",
+"aim": "Hold the barcode flat inside the frame and move closer until it is sharp",
+"closeCam": "Close camera",
+"timeout": "The barcode was not read. Move closer and add light, or use “Manual entry”.",
+"camDenied": "Allow camera access for this site in the phone settings",
+"camFail": "Could not start the camera",
+"reading": "⏳ Reading…",
+"photoFail": "No barcode was read from the photo. Take it closer and sharper without glare, or use “Manual entry”.",
+"photoOpen": "Could not open the photo",
+"empty": "No entries yet. Scan the first set.",
+"merchant": "Supplier",
+"sar": "SAR",
+"howScan": "Scan",
+"howManual": "Manual",
+"edit": "Edit",
+"del": "Delete",
+"confirmDel": "Delete this entry?",
+"more": "Show more ({n})",
+"noExport": "⚠️ There are no entries to export",
+"noXlsx": "⚠️ The Excel tool did not load. Check the internet and reopen the page (your entries are safe).",
+"shareFail": "⚠️ Could not send. Use “Export Excel” and then send the file.",
+"confirmWipe": "Delete all entries ({n}) from this phone?\nThis cannot be undone. Export the Excel file first if you have not.",
+"wiped": "All entries deleted"
+},
+"ur": {
+"title": "سیٹ کے ٹکڑوں کی گنتی",
+"branch": "تحلیہ برانچ (803)",
+"entries": "اندراج",
+"cam": "📷 سیٹ کا بارکوڈ اسکین کریں",
+"bcPh": "یا ریڈر سے / خود لکھیں",
+"bcLabel": "بارکوڈ",
+"next": "آگے",
+"photo": "🖼 تصویر سے",
+"manual": "✍️ خود درج کریں",
+"again": "محفوظ کرنے کے بعد اگلے سیٹ کے لیے کیمرہ کھلے",
+"sup": "تاجر (سپلائر) نمبر",
+"model": "ماڈل",
+"price": "قیمت",
+"qtyLabel": "سیٹ میں ٹکڑوں کی تعداد",
+"qnPh": "یا کوئی اور تعداد لکھیں",
+"qnLabel": "دوسری تعداد",
+"save": "✔ محفوظ کریں",
+"cancel": "منسوخ کریں",
+"recent": "حالیہ اندراجات",
+"export": "⬇️ ایکسل فائل بنائیں",
+"share": "📤 فائل بھیجیں",
+"wipe": "🗑 سب مٹا دیں",
+"foot": "اندراجات صرف اسی موبائل اور اسی براؤزر میں محفوظ ہیں۔ ایکسل فائل وقت پر نکالتے رہیں۔ لنک واٹس ایپ کے اندر نہ کھولیں، Safari یا Chrome میں کھولیں۔",
+"editManual": "دستی اندراج میں ترمیم",
+"newManual": "دستی اندراج",
+"badCode": "⚠️ «{x}» درست بارکوڈ نہیں (15 ہندسے ہونے چاہئیں)۔ دوبارہ اسکین کریں۔",
+"already": "⚠️ پہلے درج ہو چکا ہے: {p} ({time})۔ تعداد بدل کر محفوظ کریں، یا منسوخ دبائیں۔",
+"not99": "توجہ: یہ بارکوڈ 99 پر ختم نہیں ہوتا — یقین کر لیں کہ یہ سیٹ ہے۔",
+"needSup": "تاجر نمبر لکھیں (ہندسے)",
+"needModel": "ماڈل لکھیں",
+"needPrice": "قیمت لکھیں (صفر سے زیادہ)",
+"needQty": "ٹکڑوں کی تعداد چنیں یا لکھیں (1 سے 99)",
+"sameRow": "اسی تاجر، ماڈل اور قیمت کی ایک اور سطر موجود ہے ({p})",
+"manualDup": "⚠️ یہ ماڈل پہلے درج ہو چکا ہے: {p}۔ اسے {q} کرنے کے لیے «محفوظ کریں» دوبارہ دبائیں، نئی سطر نہیں بنے گی۔",
+"storeFail": "موبائل میں محفوظ نہیں ہو سکا (میموری بھری ہے یا پرائیویٹ براؤزنگ)۔ کچھ محفوظ نہیں ہوا۔",
+"saved": "✔ محفوظ ہو گیا: {p} — {label}",
+"savedPrev": "✔ پچھلا محفوظ ہو گیا: {p}",
+"noCam": "اس براؤزر میں کیمرہ دستیاب نہیں۔ لنک Safari یا Chrome میں کھولیں۔",
+"aim": "بارکوڈ کو سیدھا خانے کے اندر رکھیں اور موبائل قریب لائیں",
+"closeCam": "کیمرہ بند کریں",
+"timeout": "بارکوڈ نہیں پڑھا گیا۔ موبائل قریب لائیں اور روشنی بہتر کریں، یا «خود درج کریں» استعمال کریں۔",
+"camDenied": "موبائل کی سیٹنگز سے اس ویب سائٹ کو کیمرے کی اجازت دیں",
+"camFail": "کیمرہ نہیں چل سکا",
+"reading": "⏳ پڑھا جا رہا ہے…",
+"photoFail": "تصویر سے بارکوڈ نہیں پڑھا گیا۔ قریب سے، صاف اور بغیر چمک کے تصویر لیں، یا «خود درج کریں» استعمال کریں۔",
+"photoOpen": "تصویر نہیں کھل سکی",
+"empty": "ابھی کوئی اندراج نہیں۔ پہلا سیٹ اسکین کریں۔",
+"merchant": "تاجر",
+"sar": "ریال",
+"howScan": "اسکین",
+"howManual": "دستی",
+"edit": "ترمیم",
+"del": "حذف",
+"confirmDel": "یہ اندراج حذف کریں؟",
+"more": "مزید دکھائیں ({n})",
+"noExport": "⚠️ برآمد کرنے کے لیے کوئی اندراج نہیں",
+"noXlsx": "⚠️ ایکسل ٹول لوڈ نہیں ہوا۔ انٹرنیٹ چیک کر کے صفحہ دوبارہ کھولیں (اندراجات محفوظ ہیں)۔",
+"shareFail": "⚠️ فائل نہیں بھیجی جا سکی۔ «ایکسل فائل بنائیں» سے فائل نکال کر بھیجیں۔",
+"confirmWipe": "اس موبائل سے تمام اندراجات ({n}) مٹا دیں؟\nیہ واپس نہیں آئیں گے۔ اگر ایکسل فائل نہیں نکالی تو پہلے نکالیں۔",
+"wiped": "تمام اندراجات مٹا دیے گئے"
+}
+};
+let lang = 'ar';
+try{ const v = localStorage.getItem(LKEY); if(TXT[v]) lang = v; } catch(_){}
+const tr = (k, a) => TXT[lang][k].replace(/\{(\w+)\}/g, (m, n) => a && n in a ? a[n] : m);
+let warnFn = null, whatFn = null;
+const setWarn = f => { warnFn = f; $('warn').textContent = f ? f() : ''; };
 let items = load(), cur = null, shown = PAGE, confirmDup = '';
 
 function load(){
@@ -454,7 +661,8 @@ const clean = s => digits(s).replace(/\s+/g, '');
 const p2 = n => String(n).padStart(2, '0');
 const stamp = t => { const d = new Date(t); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); };
 const el = (tag, text, cls) => { const e = document.createElement(tag); if(text !== undefined) e.textContent = text; if(cls) e.className = cls; return e; };
-const pieces = q => q === 1 ? 'قطعة واحدة' : q === 2 ? 'قطعتان' : q <= 10 ? q + ' قطع' : q + ' قطعة';
+const pieces = q => lang === 'en' ? q + (q === 1 ? ' piece' : ' pieces') : lang === 'ur' ? q + (q === 1 ? ' ٹکڑا' : ' ٹکڑے')
+  : q === 1 ? 'قطعة واحدة' : q === 2 ? 'قطعتان' : q <= 10 ? q + ' قطع' : q + ' قطعة';
 const manualKey = r => [r.sup, String(r.model).toUpperCase(), Number(r.price)].join('|');
 
 let toastT = 0;
@@ -467,17 +675,18 @@ function pick(q){ cur.qty = q; $('eerr').textContent = ''; for(const b of $('qty
 $('qn').oninput = () => { const v = clean($('qn').value); pick(/^[0-9]{1,2}$/.test(v) ? Number(v) : 0); };
 
 // rec: سطر موجود للتعديل، أو {how, bc} لإدخال جديد
-function open(rec, note, via){
+function open(rec, note, via){  // note: دالة تُرجع نص التنبيه باللغة الحالية
   cur = {id: rec.id || null, how: rec.how, bc: rec.bc || '', qty: 0, via: via || ''};
   confirmDup = '';
   $('home').hidden = true; $('entry').hidden = false; $('toast').hidden = true;
   const m = rec.how === 'm';
   $('mfields').hidden = !m;
   $('what').textContent = '';
-  if(m) $('what').textContent = rec.id ? 'تعديل إدخال يدوي' : 'إدخال يدوي';
+  whatFn = m ? () => tr(rec.id ? 'editManual' : 'newManual') : null;
+  if(m) $('what').textContent = whatFn();
   else $('what').appendChild(el('span', rec.bc, 'code'));
   $('sup').value = rec.sup || ''; $('model').value = rec.model || ''; $('price').value = rec.price === undefined ? '' : String(rec.price);
-  $('warn').textContent = note || ''; $('eerr').textContent = '';
+  setWarn(note || null); $('eerr').textContent = '';
   $('qn').value = rec.qty && !QUICK.includes(rec.qty) ? String(rec.qty) : '';
   pick(rec.qty || 0);
   window.scrollTo(0, 0);
@@ -490,42 +699,42 @@ function gotCode(raw, via){
   const code = clean(raw);
   $('herr').textContent = '';
   if(!code) return;
-  if(!CODE_RE.test(code)){ $('herr').textContent = '⚠️ «' + code.slice(0, 30) + '» ليس باركودًا صحيحًا (المتوقع 15 رقمًا). أعد المسح.'; return; }
+  if(!CODE_RE.test(code)){ $('herr').textContent = tr('badCode', {x: code.slice(0, 30)}); return; }
   items = load();
   const old = items.find(r => r.how === 's' && r.bc === code);
-  if(old) open(old, '⚠️ سبق إدخاله: ' + pieces(old.qty) + ' (' + stamp(old.t) + '). غيّر العدد ثم احفظ، أو اضغط إلغاء.', via);
-  else open({how: 's', bc: code}, code.endsWith('99') ? '' : 'تنبيه: هذا الباركود لا ينتهي بـ 99 — تأكد أنه طقم.', via);
+  if(old) open(old, () => tr('already', {p: pieces(old.qty), time: '\u2066' + stamp(old.t).replace(/-/g, '\u2011') + '\u2069'}), via);
+  else open({how: 's', bc: code}, code.endsWith('99') ? null : () => tr('not99'), via);
 }
 
 $('save').onclick = () => {
   if(!cur) return;
-  const err = m => { $('eerr').textContent = '⚠️ ' + m; };
+  const err = (k, a) => { $('eerr').textContent = '⚠️ ' + tr(k, a); };
   items = load();
   const rec = {how: cur.how, bc: cur.bc, sup: '', model: '', price: ''};
   if(cur.how === 'm'){
     rec.sup = clean($('sup').value); rec.model = $('model').value.trim();
     const price = clean($('price').value).replace(/[٫,]/g, '.');
-    if(!/^[0-9]{1,6}$/.test(rec.sup)) return err('اكتب رقم التاجر (أرقام)');
-    if(!rec.model) return err('اكتب الموديل');
-    if(!/^[0-9]+(\.[0-9]+)?$/.test(price) || !(Number(price) > 0)) return err('اكتب السعر (رقم أكبر من صفر)');
+    if(!/^[0-9]{1,6}$/.test(rec.sup)) return err('needSup');
+    if(!rec.model) return err('needModel');
+    if(!/^[0-9]+(\.[0-9]+)?$/.test(price) || !(Number(price) > 0)) return err('needPrice');
     rec.price = Number(price);
   }
-  if(!(cur.qty >= 1)) return err('اختر عدد القطع أو اكتبه (من 1 إلى 99)');
+  if(!(cur.qty >= 1)) return err('needQty');
   rec.qty = cur.qty; rec.t = Date.now();
   let id = cur.id;
   const same = items.find(r => r.id !== id && (rec.how === 's' ? r.how === 's' && r.bc === rec.bc : r.how === 'm' && manualKey(r) === manualKey(rec)));
   if(same){
-    if(id) return err('يوجد سطر آخر بنفس التاجر والموديل والسعر (' + pieces(same.qty) + ')');
+    if(id) return err('sameRow', {p: pieces(same.qty)});
     const k = same.id + ':' + rec.qty;
-    if(confirmDup !== k){ confirmDup = k; $('warn').textContent = '⚠️ سبق إدخال هذا الموديل: ' + pieces(same.qty) + '. اضغط «حفظ» مرة ثانية لتعديله إلى ' + rec.qty + '، بلا تكرار السطر.'; return; }
+    if(confirmDup !== k){ confirmDup = k; setWarn(() => tr('manualDup', {p: pieces(same.qty), q: rec.qty})); return; }
     id = same.id;
   }
   rec.id = id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
   const next = items.filter(r => r.id !== rec.id); next.push(rec);
-  if(!store(next)) return err('تعذّر الحفظ في الجوال (الذاكرة ممتلئة أو التصفح خاص). لم يُحفظ شيء.');
+  if(!store(next)) return err('storeFail');
   const via = cur.via, label = rec.how === 's' ? rec.bc : rec.sup + ' / ' + rec.model;
-  close(); render(); toast('✔ حُفظ: ' + pieces(rec.qty) + ' — ' + label);
-  if(via === 'cam' && $('again').checked) camera('✔ حُفظ السابق: ' + pieces(rec.qty));
+  close(); render(); toast(tr('saved', {p: pieces(rec.qty), label}));
+  if(via === 'cam' && $('again').checked) camera(tr('savedPrev', {p: pieces(rec.qty)}));
   else if(via === 'field') $('bc').focus();
 };
 $('cancel').onclick = () => { const via = cur && cur.via; close(); if(via === 'field') $('bc').focus(); };
@@ -541,30 +750,30 @@ async function camera(savedNote){
   if(scanning) return;
   scanning = true; $('herr').textContent = '';
   try{ const code = await scan(savedNote); if(code) gotCode(code, 'cam'); }
-  catch(e){ $('herr').textContent = '⚠️ ' + (e.message || 'تعذّر تشغيل الكاميرا'); }
+  catch(e){ $('herr').textContent = '⚠️ ' + (e.message || tr('camFail')); }
   scanning = false;
 }
 $('cam').onclick = () => camera('');
 async function scan(savedNote){
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('الكاميرا غير متاحة في هذا المتصفح. افتح الرابط في Safari أو Chrome.');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error(tr('noCam'));
   const ov = el('div'); ov.id = 'scanov';
   const video = el('video'); video.setAttribute('playsinline', ''); video.muted = true;
   const aim = el('div', undefined, 'aim'), bar = el('div', undefined, 'bar');
   if(savedNote) bar.appendChild(el('div', savedNote, 'saved'));
-  bar.appendChild(el('div', 'ضع الباركود داخل الإطار أفقيًا، وقرّب الجوال حتى يظهر واضحًا'));
-  const cancel = el('button', 'إغلاق الكاميرا'); cancel.type = 'button';
+  bar.appendChild(el('div', tr('aim')));
+  const cancel = el('button', tr('closeCam')); cancel.type = 'button';
   bar.appendChild(cancel); ov.append(video, aim, bar); document.body.appendChild(ov);
   let stream = null, closed = false, timer = 0, limit = 0, resolveFn;
   const done = new Promise(r => { resolveFn = r; });
   const finish = v => { if(closed) return; closed = true; clearTimeout(timer); clearTimeout(limit);
     if(stream) stream.getTracks().forEach(t => t.stop()); ov.remove(); resolveFn(v); };
   cancel.onclick = () => finish(null);
-  limit = setTimeout(() => { $('herr').textContent = 'لم يُقرأ الباركود. قرّب الجوال وحسّن الإضاءة، أو استعمل «إدخال يدوي».'; finish(null); }, 45000);
+  limit = setTimeout(() => { $('herr').textContent = tr('timeout'); finish(null); }, 45000);
   try{
     stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}}, audio: false});
   } catch(e){
     finish(null);
-    throw new Error(e && e.name === 'NotAllowedError' ? 'اسمح باستخدام الكاميرا لهذا الموقع من إعدادات الجوال' : 'تعذّر تشغيل الكاميرا');
+    throw new Error(tr(e && e.name === 'NotAllowedError' ? 'camDenied' : 'camFail'));
   }
   if(closed){ stream.getTracks().forEach(t => t.stop()); return done; }
   video.srcObject = stream;
@@ -597,25 +806,25 @@ async function scan(savedNote){
 $('photo').onclick = () => { $('file').value = ''; $('file').click(); };
 $('file').onchange = async () => {
   const f = $('file').files && $('file').files[0]; if(!f) return;
-  const b = $('photo'); b.disabled = true; b.textContent = '⏳ جارٍ القراءة…'; $('herr').textContent = '';
+  const b = $('photo'); b.disabled = true; b.textContent = tr('reading'); $('herr').textContent = '';
   try{
     await new Promise(r => setTimeout(r, 60));
     const code = await readPhoto(f);
     if(code) gotCode(code, 'photo');
-    else $('herr').textContent = 'لم يُقرأ الباركود من الصورة. صوّره أقرب وأوضح بلا لمعان، أو استعمل «إدخال يدوي».';
-  } catch(e){ $('herr').textContent = '⚠️ ' + ((e && e.message) || 'تعذّر فتح الصورة'); }
-  b.disabled = false; b.textContent = '🖼 من صورة';
+    else $('herr').textContent = tr('photoFail');
+  } catch(e){ $('herr').textContent = '⚠️ ' + ((e && e.message) || tr('photoOpen')); }
+  b.disabled = false; b.textContent = tr('photo');
 };
 async function readPhoto(file){
   let bmp = null;
   try{ bmp = await createImageBitmap(file); } catch(_){}
   if(!bmp){
     const url = URL.createObjectURL(file), im = new Image(); im.src = url;
-    try{ await im.decode(); } catch(_){ URL.revokeObjectURL(url); throw new Error('تعذّر فتح الصورة (صيغة غير مدعومة)'); }
+    try{ await im.decode(); } catch(_){ URL.revokeObjectURL(url); throw new Error(tr('photoOpen')); }
     bmp = im; setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
   const W = bmp.width || bmp.naturalWidth, H = bmp.height || bmp.naturalHeight, k = Math.min(1, 3000 / Math.max(W, H)), w = Math.round(W * k), h = Math.round(H * k);
-  if(!w || !h) throw new Error('تعذّر فتح الصورة');
+  if(!w || !h) throw new Error(tr('photoOpen'));
   try{
     if(window.BarcodeDetector && (await BarcodeDetector.getSupportedFormats()).includes('code_93')){
       const hit = (await new BarcodeDetector({formats: ['code_93']}).detect(bmp)).find(x => CODE_RE.test(x.rawValue));
@@ -632,17 +841,17 @@ function render(){
   $('n').textContent = items.length;
   const list = $('list'); list.textContent = '';
   const sorted = items.slice().sort((a, b) => b.t - a.t);
-  if(!sorted.length) list.appendChild(el('p', 'لا توجد إدخالات بعد. ابدأ بمسح أول طقم.', 'note'));
+  if(!sorted.length) list.appendChild(el('p', tr('empty'), 'note'));
   sorted.slice(0, shown).forEach(r => {
     const row = el('div', undefined, 'it'), t = el('div', undefined, 't');
     if(r.how === 's') t.appendChild(el('span', r.bc, 'code'));
-    else { t.appendChild(el('bdi', r.model)); t.appendChild(el('small', 'تاجر ' + r.sup + ' • ' + r.price + ' ريال')); }
-    t.appendChild(el('small', (r.how === 's' ? 'مسح' : 'يدوي') + ' • ' + stamp(r.t)));
+    else { t.appendChild(el('bdi', r.model)); t.appendChild(el('small', tr('merchant') + ' ' + r.sup + ' • ' + r.price + ' ' + tr('sar'))); }
+    t.appendChild(el('small', tr(r.how === 's' ? 'howScan' : 'howManual') + ' • ' + stamp(r.t)));
     const ed = el('button', '✏️'), del = el('button', '🗑'); ed.type = del.type = 'button';
-    ed.setAttribute('aria-label', 'تعديل'); del.setAttribute('aria-label', 'حذف');
+    ed.setAttribute('aria-label', tr('edit')); del.setAttribute('aria-label', tr('del'));
     ed.onclick = () => open(r);
     del.onclick = () => {
-      if(!confirm('حذف هذا الإدخال؟\n' + (r.how === 's' ? r.bc : r.sup + ' / ' + r.model) + ' — ' + pieces(r.qty))) return;
+      if(!confirm(tr('confirmDel') + '\n' + (r.how === 's' ? r.bc : r.sup + ' / ' + r.model) + ' — ' + pieces(r.qty))) return;
       if(!store(load().filter(x => x.id !== r.id))) return;
       if(cur && cur.id === r.id) close();
       render();
@@ -650,7 +859,7 @@ function render(){
     row.append(t, el('div', String(r.qty), 'q'), ed, del); list.appendChild(row);
   });
   $('more').hidden = sorted.length <= shown;
-  $('more').textContent = 'عرض المزيد (' + (sorted.length - shown) + ')';
+  $('more').textContent = tr('more', {n: sorted.length - shown});
 }
 $('more').onclick = () => { shown += 100; render(); };
 
@@ -671,8 +880,8 @@ function workbook(){
 const fileName = () => 'أطقم التحلية 803 - ' + stamp(Date.now()).replace(':', '') + '.xlsx';
 function ready(){
   $('xerr').textContent = '';
-  if(!load().length){ $('xerr').textContent = '⚠️ لا توجد إدخالات للتصدير'; return false; }
-  if(!window.XLSX){ $('xerr').textContent = '⚠️ لم تُحمَّل أداة Excel. تأكد من الإنترنت ثم أعد فتح الصفحة (إدخالاتك محفوظة).'; return false; }
+  if(!load().length){ $('xerr').textContent = tr('noExport'); return false; }
+  if(!window.XLSX){ $('xerr').textContent = tr('noXlsx'); return false; }
   return true;
 }
 $('export').onclick = () => { if(ready()) XLSX.writeFile(workbook(), fileName()); };
@@ -683,21 +892,34 @@ $('share').onclick = async () => {
   if(!ready()) return;
   const f = new File([XLSX.write(workbook(), {bookType: 'xlsx', type: 'array'})], fileName(), {type: XTYPE});
   try{ await navigator.share({files: [f]}); }
-  catch(e){ if(!e || e.name !== 'AbortError') $('xerr').textContent = '⚠️ تعذّر الإرسال. استعمل «تصدير Excel» ثم أرسل الملف.'; }
+  catch(e){ if(!e || e.name !== 'AbortError') $('xerr').textContent = tr('shareFail'); }
 };
 
 $('wipe').onclick = () => {
   const n = load().length;
   if(!n) return;
-  if(!confirm('مسح كل الإدخالات (' + n + ') من هذا الجوال؟\nلا يمكن استرجاعها. صدّر ملف Excel أولًا إن لم تفعل.')) return;
+  if(!confirm(tr('confirmWipe', {n}))) return;
   try{ localStorage.removeItem(KEY); } catch(_){}
-  items = []; shown = PAGE; close(); render(); toast('مُسحت كل الإدخالات');
+  items = []; shown = PAGE; close(); render(); toast(tr('wiped'));
 };
 
 try{ $('again').checked = localStorage.getItem(PREF) !== '0'; } catch(_){ $('again').checked = true; }
 $('again').onchange = () => { try{ localStorage.setItem(PREF, $('again').checked ? '1' : '0'); } catch(_){} };
 window.addEventListener('storage', e => { if(e.key === KEY){ items = load(); render(); } });
-render();
+function applyLang(){
+  const root = document.documentElement;
+  root.lang = lang; root.dir = lang === 'en' ? 'ltr' : 'rtl';
+  document.title = tr('title');
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = tr(e.dataset.t); });
+  document.querySelectorAll('[data-ph]').forEach(e => { e.placeholder = tr(e.dataset.ph); });
+  document.querySelectorAll('[data-al]').forEach(e => { e.setAttribute('aria-label', tr(e.dataset.al)); });
+  for(const b of $('langs').children) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  $('toast').hidden = true; $('herr').textContent = $('eerr').textContent = $('xerr').textContent = '';
+  if(cur){ if(whatFn) $('what').textContent = whatFn(); $('warn').textContent = warnFn ? warnFn() : ''; }
+  render();
+}
+for(const b of $('langs').children) b.onclick = () => { lang = b.dataset.lang; try{ localStorage.setItem(LKEY, lang); } catch(_){} applyLang(); };
+applyLang();
 })();
 </script>
 </body>
