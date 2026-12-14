@@ -4,124 +4,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#14324a">
-<title>جرد قطع الأطقم — التحلية</title>
+<meta name="theme-color" content="#ffffff">
+<title>عدّ الأطقم</title>
 <style>
-:root{--bg:#eef2f5;--card:#fff;--ink:#14222e;--mut:#5b6b79;--line:#cdd7df;--pri:#14324a;--onpri:#fff;--ok:#12803c;--warnbg:#fff4d6;--warnink:#7a4b00;--bad:#b42318}
-@media (prefers-color-scheme:dark){:root{--bg:#0e161d;--card:#17232d;--ink:#eaf1f6;--mut:#9fb0be;--line:#2e404f;--pri:#2b6590;--onpri:#fff;--ok:#1e9e50;--warnbg:#3a2d0c;--warnink:#ffd675;--bad:#ff7a6e}}
-*{box-sizing:border-box}
+/* للعمال: شاشة واحدة = سؤال واحد، وأزرار كبيرة جدًا، وألوان ثابتة (أزرق = صوّر، أخضر = تم/أرسل) */
+:root{--bg:#fff;--ink:#101b26;--mut:#5d6b78;--line:#d3dce3;--blue:#0b63ce;--green:#12803c;--yellow:#ffe9a8;--yink:#5c3d00;--red:#b42318}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none !important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
-header{background:var(--pri);color:var(--onpri);padding:calc(10px + env(safe-area-inset-top)) 16px 12px}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.langs{display:flex;gap:6px;margin-bottom:10px;direction:ltr}
-.langs button{flex:1;min-height:40px;padding:6px 4px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:10px;font-size:1rem}
-.langs button[aria-pressed=true]{background:#fff;color:#14324a;border-color:#fff}
-:lang(ur) body{line-height:1.9}
-header h1{margin:0;font-size:1.25rem}
-header .sub{font-size:.85rem;opacity:.85}
-.count{text-align:center;line-height:1.1}
-.count b{display:block;font-size:1.9rem;font-variant-numeric:tabular-nums}
-.count span{font-size:.8rem;opacity:.85}
-main{max-width:560px;margin:0 auto;padding:12px 12px calc(28px + env(safe-area-inset-bottom))}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:480px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:2px solid var(--pri);background:var(--card);border-radius:12px;padding:12px 10px;min-height:54px;font-weight:700}
-button:disabled{opacity:.5}
-button:focus-visible,input:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.big{width:100%;font-size:1.35rem;min-height:76px}
-.pri{background:var(--pri);color:var(--onpri)}
-.save{background:var(--ok);border-color:var(--ok);color:#fff}
-.danger{border-color:var(--bad);color:var(--bad)}
-.row{display:flex;gap:8px;margin-top:10px}
-.row>*{flex:1;min-width:0}
-input[type=text]{width:100%;min-height:54px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-size:1.15rem}
-label{display:block;font-weight:700;margin:10px 0 4px}
-.chk{display:flex;gap:10px;align-items:center;font-weight:400;font-size:.95rem;color:var(--mut)}
-.chk input{width:22px;height:22px}
-.code{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;letter-spacing:.5px}
-.head{font-size:1.4rem;font-weight:800;text-align:center;word-break:break-all}
-.warn{background:var(--warnbg);color:var(--warnink);border-radius:10px;padding:10px 12px;margin:10px 0 0;font-weight:700}
-.err{color:var(--bad);font-weight:700;margin-top:8px}
-.err:empty,.warn:empty{display:none}
-.qty{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.qty button{font-size:1.9rem;min-height:84px;border-color:var(--line)}
-.qty button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
-#toast{position:sticky;top:6px;z-index:5;background:var(--ok);color:#fff;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:700;text-align:center}
-h2{font-size:1.1rem;margin:0 0 6px}
-.it{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
-.it .t{flex:1;min-width:0;overflow-wrap:anywhere}
-.it .t small{display:block;color:var(--mut);font-size:.82rem}
-.it .q{font-size:1.5rem;font-weight:800;min-width:2ch;text-align:center}
-.it button{min-height:46px;min-width:46px;padding:4px 8px;border-width:1px;border-color:var(--line)}
-.note{color:var(--mut);font-size:.9rem;margin:8px 0 0}
-#scanov{position:fixed;inset:0;background:#000;z-index:30;display:flex;flex-direction:column}
-#scanov video{flex:1;min-height:0;width:100%;object-fit:cover}
-#scanov .aim{position:absolute;left:8%;right:8%;top:40%;height:22%;border:2px solid rgba(255,255,255,.85);border-radius:10px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
-#scanov .aim::after{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:2px solid #ef4444}
-#scanov .bar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(0,0,0,.65);color:#fff;text-align:center}
-#scanov .saved{color:#7ee2a0;font-weight:700}
-#scanov .bar button{margin-top:10px;width:100%;border-color:#fff;background:transparent;color:#fff}
+button{cursor:pointer;border:3px solid var(--line);background:#fff;border-radius:18px;padding:10px;min-height:64px;font-weight:800;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #f0a500;outline-offset:2px}
+button:active{filter:brightness(.9)}
+.langs{display:flex;gap:8px;direction:ltr}
+.langs button{flex:1;min-height:48px;border-width:2px;border-radius:14px;font-size:1.05rem}
+.langs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wide{width:100%;margin-top:14px;min-height:76px;font-size:1.45rem}
+.green{background:var(--green);border-color:var(--green);color:#fff}
+.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+#shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:min(78vw,300px);height:min(78vw,300px);border-radius:50%;margin:22px auto 6px;background:var(--blue);border:10px solid #cfe2fb;color:#fff;font-size:1.6rem;line-height:1.3}
+#shot b{font-size:5.4rem;line-height:1}
+.total{text-align:center;margin:6px 0 0;color:var(--mut);font-weight:700}
+.total b{color:var(--ink);font-size:1.7rem;margin:0 6px;font-variant-numeric:tabular-nums}
+.small{display:flex;gap:10px;margin-top:22px}
+.small button{flex:1;font-size:1.05rem;min-height:60px;color:var(--mut)}
+.done{background:#e3f5e9;border:3px solid var(--green);border-radius:18px;padding:10px;margin-top:12px;text-align:center}
+.done .big{font-size:1.6rem;font-weight:900;color:var(--green)}
+.done button{min-height:52px;font-size:1.1rem;margin-top:8px;width:100%}
+.msg{background:var(--yellow);color:var(--yink);border-radius:16px;padding:12px;margin:12px 0 0;font-weight:800;text-align:center}
+.msg:empty{display:none}
+.q{text-align:center;font-size:2rem;font-weight:900;margin:14px 0 4px}
+.code{direction:ltr;text-align:center;color:var(--mut);font-size:1.05rem;word-break:break-all;font-variant-numeric:tabular-nums}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.nums button{min-height:128px;font-size:4rem;line-height:1;border-color:var(--blue);color:var(--blue);border-radius:24px}
+.nums button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;direction:ltr}
+.pad button{min-height:78px;font-size:2rem}
+.disp{border:3px solid var(--blue);border-radius:18px;text-align:center;font-size:3rem;font-weight:900;min-height:84px;margin-top:8px}
+.field{width:100%;min-height:84px;border:3px solid var(--blue);border-radius:18px;background:#fff;text-align:center;font-size:2.2rem;font-weight:800;padding:8px}
+.it{display:flex;gap:8px;align-items:center;border-bottom:2px solid var(--line);padding:10px 0}
+.it .t{flex:1;min-width:0;overflow-wrap:anywhere;font-size:1.05rem}
+.it .t small{display:block;color:var(--mut);font-size:.85rem}
+.it .n{font-size:2rem;font-weight:900;min-width:2ch;text-align:center}
+.it button{min-width:58px;min-height:58px;border-width:2px}
+#scanov{position:fixed;inset:0;background:#000;z-index:30;display:flex;flex-direction:column;color:#fff}
+#scanov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scanov .aim{position:absolute;left:6%;right:6%;top:36%;height:24%;border:4px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+#scanov .aim::after{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:3px solid #ff3b30}
+#scanov .top{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;text-align:center}
+#scanov .top .done{margin:0;color:var(--ink)}
+#scanov .hint{font-weight:800;font-size:1.3rem;text-shadow:0 1px 4px #000}
+#scanov .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:rgba(0,0,0,.55)}
+#scanov .bar button{flex:1;background:#fff;color:var(--ink);border-color:#fff;font-size:1.15rem}
 </style>
 </head>
 <body>
-<header>
+<main>
   <div class="langs" id="langs" role="group" aria-label="Language">
-    <button type="button" data-lang="ar" lang="ar">العربية</button>
+    <button type="button" data-lang="ar" lang="ar">عربي</button>
     <button type="button" data-lang="en" lang="en">English</button>
     <button type="button" data-lang="ur" lang="ur">اردو</button>
   </div>
-  <div class="hrow">
-    <div><h1 data-t="title"></h1><div class="sub" data-t="branch"></div></div>
-    <div class="count"><b id="n">0</b><span data-t="entries"></span></div>
-  </div>
-</header>
-<main>
-  <div id="toast" role="status" hidden></div>
+  <div class="msg" id="msg" role="alert"></div>
 
   <section id="home">
-    <button type="button" id="cam" class="big pri" data-t="cam"></button>
-    <div class="row">
-      <input type="text" id="bc" inputmode="numeric" autocomplete="off" enterkeyhint="go" data-ph="bcPh" data-al="bcLabel" style="flex:3">
-      <button type="button" id="bcgo" data-t="next"></button>
+    <div id="done"></div>
+    <button type="button" id="shot"><b>📷</b><span data-t="shot"></span></button>
+    <p class="total"><span data-t="total"></span><b id="n">0</b></p>
+    <button type="button" id="send" class="wide green" data-t="send" hidden></button>
+    <div class="small">
+      <button type="button" id="type" data-t="type"></button>
+      <button type="button" id="showlist" data-t="list"></button>
     </div>
-    <div class="row">
-      <button type="button" id="photo" data-t="photo"></button>
-      <button type="button" id="manual" data-t="manual"></button>
-    </div>
-    <input type="file" id="file" accept="image/*" hidden>
-    <label class="chk"><input type="checkbox" id="again"> <span data-t="again"></span></label>
-    <div class="err" id="herr" role="alert"></div>
   </section>
 
-  <section id="entry" hidden>
-    <div class="head" id="what"></div>
-    <div class="warn" id="warn"></div>
-    <div id="mfields">
-      <label for="sup" data-t="sup"></label><input type="text" id="sup" inputmode="numeric" autocomplete="off">
-      <label for="model" data-t="model"></label><input type="text" id="model" autocomplete="off" autocapitalize="characters" dir="auto">
-      <label for="price" data-t="price"></label><input type="text" id="price" inputmode="decimal" autocomplete="off">
+  <section id="pick" hidden>
+    <div class="msg" id="note"></div>
+    <div class="q" data-t="howMany"></div>
+    <div class="code" id="code"></div>
+    <div class="nums" id="nums"></div>
+    <button type="button" id="other" class="wide" data-t="other"></button>
+    <div id="keys" hidden>
+      <div class="disp" id="disp"></div>
+      <div class="pad" id="pad"></div>
     </div>
-    <label data-t="qtyLabel"></label>
-    <div class="qty" id="qty"></div>
-    <input type="text" id="qn" inputmode="numeric" autocomplete="off" data-ph="qnPh" data-al="qnLabel" style="margin-top:8px">
-    <div class="err" id="eerr" role="alert"></div>
-    <button type="button" id="save" class="big save" style="margin-top:12px" data-t="save"></button>
-    <button type="button" id="cancel" style="width:100%;margin-top:8px;border-color:var(--line)" data-t="cancel"></button>
+    <button type="button" id="back1" class="wide" data-t="back"></button>
   </section>
 
-  <section id="listbox">
-    <h2 data-t="recent"></h2>
-    <div id="list"></div>
-    <button type="button" id="more" style="width:100%;border-color:var(--line)" hidden></button>
+  <section id="ask" hidden>
+    <div class="q" id="askq"></div>
+    <input type="text" id="field" class="field" autocomplete="off">
+    <button type="button" id="next" class="wide blue" data-t="next"></button>
+    <button type="button" id="back2" class="wide" data-t="back"></button>
   </section>
 
-  <section>
-    <button type="button" id="export" class="big pri" data-t="export"></button>
-    <div class="row"><button type="button" id="share" data-t="share"></button></div>
-    <div class="err" id="xerr" role="alert"></div>
-    <div class="row"><button type="button" id="wipe" class="danger" data-t="wipe"></button></div>
-    <p class="note" data-t="foot"></p>
+  <section id="list" hidden>
+    <button type="button" id="back3" class="wide" data-t="back"></button>
+    <div id="rows"></div>
+    <button type="button" id="send2" class="wide green" data-t="send"></button>
+    <button type="button" id="save" class="wide" data-t="saveFile"></button>
+    <button type="button" id="wipe" class="wide" style="color:var(--red);border-color:var(--red);margin-top:40px" data-t="wipe"></button>
   </section>
 </main>
 
@@ -440,342 +423,190 @@ function scanPhotoGray(g, w, h, opt){
   return softly();
 }
 
-window.Code93 = {scanFrame, toGray, scanPhotoGray};
+window.Code93 = {scanFrame, toGray};
 })();
 </script>
 <script>
 (function(){
 'use strict';
 const $ = id => document.getElementById(id);
-// مفتاح خاص بهذه الصفحة: عنوان github.io تشترك فيه صفحات أخرى، فلا نستعمل localStorage.clear أبدًا
-const KEY = 'haram.sets.803.v1', PREF = 'haram.sets.803.again', PAGE = 30;
-const CODE_RE = /^[0-9]{12,16}$/;
-const QUICK = [2, 3, 4, 6];
-// لغة الواجهة فقط؛ ملف Excel يبقى بالعربية دائمًا (نفس الأعمدة للمبرمجين وللدمج)
-const LKEY = 'haram.sets.803.lang';
+const KEY = 'haram.sets.803.v1', LKEY = 'haram.sets.803.lang';  // مفتاح خاص بالصفحة؛ لا localStorage.clear أبدًا
+const CODE_RE = /^[0-9]{12,16}$/, QUICK = [2, 3, 4, 6];
 const TXT = {
-"ar": {
-"title": "جرد قطع الأطقم",
-"branch": "فرع التحلية (803)",
-"entries": "إدخال",
-"cam": "📷 امسح باركود الطقم",
-"bcPh": "أو بقارئ الباركود / اكتبه",
-"bcLabel": "الباركود",
-"next": "التالي",
-"photo": "🖼 من صورة",
-"manual": "✍️ إدخال يدوي",
-"again": "بعد الحفظ تُفتح الكاميرا للطقم التالي",
-"sup": "رقم التاجر",
-"model": "الموديل",
-"price": "السعر",
-"qtyLabel": "عدد القطع في الطقم",
-"qnPh": "أو اكتب عددًا آخر",
-"qnLabel": "عدد آخر",
-"save": "✔ حفظ",
-"cancel": "إلغاء",
-"recent": "آخر ما أُدخل",
-"export": "⬇️ تصدير Excel",
-"share": "📤 إرسال الملف",
-"wipe": "🗑 مسح الكل",
-"foot": "الإدخالات محفوظة في هذا الجوال وفي هذا المتصفح فقط. صدّر ملف Excel أولًا بأول، ولا تفتح الرابط من داخل واتساب: افتحه في Safari أو Chrome.",
-"editManual": "تعديل إدخال يدوي",
-"newManual": "إدخال يدوي",
-"badCode": "⚠️ «{x}» ليس باركودًا صحيحًا (المتوقع 15 رقمًا). أعد المسح.",
-"already": "⚠️ سبق إدخاله: {p} ({time}). غيّر العدد ثم احفظ، أو اضغط إلغاء.",
-"not99": "تنبيه: هذا الباركود لا ينتهي بـ 99 — تأكد أنه طقم.",
-"needSup": "اكتب رقم التاجر (أرقام)",
-"needModel": "اكتب الموديل",
-"needPrice": "اكتب السعر (رقم أكبر من صفر)",
-"needQty": "اختر عدد القطع أو اكتبه (من 1 إلى 99)",
-"sameRow": "يوجد سطر آخر بنفس التاجر والموديل والسعر ({p})",
-"manualDup": "⚠️ سبق إدخال هذا الموديل: {p}. اضغط «حفظ» مرة ثانية لتعديله إلى {q}، بلا تكرار السطر.",
-"storeFail": "تعذّر الحفظ في الجوال (الذاكرة ممتلئة أو التصفح خاص). لم يُحفظ شيء.",
-"saved": "✔ حُفظ: {p} — {label}",
-"savedPrev": "✔ حُفظ السابق: {p}",
-"noCam": "الكاميرا غير متاحة في هذا المتصفح. افتح الرابط في Safari أو Chrome.",
-"aim": "ضع الباركود داخل الإطار أفقيًا، وقرّب الجوال حتى يظهر واضحًا",
-"closeCam": "إغلاق الكاميرا",
-"timeout": "لم يُقرأ الباركود. قرّب الجوال وحسّن الإضاءة، أو استعمل «إدخال يدوي».",
-"camDenied": "اسمح باستخدام الكاميرا لهذا الموقع من إعدادات الجوال",
-"camFail": "تعذّر تشغيل الكاميرا",
-"reading": "⏳ جارٍ القراءة…",
-"photoFail": "لم يُقرأ الباركود من الصورة. صوّره أقرب وأوضح بلا لمعان، أو استعمل «إدخال يدوي».",
-"photoOpen": "تعذّر فتح الصورة",
-"empty": "لا توجد إدخالات بعد. ابدأ بمسح أول طقم.",
-"merchant": "تاجر",
-"sar": "ريال",
-"howScan": "مسح",
-"howManual": "يدوي",
-"edit": "تعديل",
-"del": "حذف",
-"confirmDel": "حذف هذا الإدخال؟",
-"more": "عرض المزيد ({n})",
-"noExport": "⚠️ لا توجد إدخالات للتصدير",
-"noXlsx": "⚠️ لم تُحمَّل أداة Excel. تأكد من الإنترنت ثم أعد فتح الصفحة (إدخالاتك محفوظة).",
-"shareFail": "⚠️ تعذّر الإرسال. استعمل «تصدير Excel» ثم أرسل الملف.",
-"confirmWipe": "مسح كل الإدخالات ({n}) من هذا الجوال؟\nلا يمكن استرجاعها. صدّر ملف Excel أولًا إن لم تفعل.",
-"wiped": "مُسحت كل الإدخالات"
-},
-"en": {
-"title": "Set Pieces Count",
-"branch": "Al Tahlia Branch (803)",
-"entries": "entries",
-"cam": "📷 Scan the set barcode",
-"bcPh": "Reader or type",
-"bcLabel": "Barcode",
-"next": "Next",
-"photo": "🖼 From a photo",
-"manual": "✍️ Manual entry",
-"again": "Open the camera for the next set after saving",
-"sup": "Supplier number",
-"model": "Model",
-"price": "Price",
-"qtyLabel": "Pieces in the set",
-"qnPh": "Or type another number",
-"qnLabel": "Other number",
-"save": "✔ Save",
-"cancel": "Cancel",
-"recent": "Recent entries",
-"export": "⬇️ Export Excel",
-"share": "📤 Send the file",
-"wipe": "🗑 Delete all",
-"foot": "Entries are saved only on this phone, in this browser. Export the Excel file regularly. Do not open the link inside WhatsApp: open it in Safari or Chrome.",
-"editManual": "Edit manual entry",
-"newManual": "Manual entry",
-"badCode": "⚠️ “{x}” is not a valid barcode (15 digits expected). Scan again.",
-"already": "⚠️ Already entered: {p} ({time}). Change the number and save, or press Cancel.",
-"not99": "Note: this barcode does not end in 99. Make sure it is a set.",
-"needSup": "Enter the supplier number (digits)",
-"needModel": "Enter the model",
-"needPrice": "Enter the price (greater than zero)",
-"needQty": "Choose or type the number of pieces (1 to 99)",
-"sameRow": "Another line has the same supplier, model and price ({p})",
-"manualDup": "⚠️ This model was already entered: {p}. Press Save again to change it to {q}; no new line is added.",
-"storeFail": "Could not save on the phone (storage full or private browsing). Nothing was saved.",
-"saved": "✔ Saved: {p} — {label}",
-"savedPrev": "✔ Previous one saved: {p}",
-"noCam": "The camera is not available in this browser. Open the link in Safari or Chrome.",
-"aim": "Hold the barcode flat inside the frame and move closer until it is sharp",
-"closeCam": "Close camera",
-"timeout": "The barcode was not read. Move closer and add light, or use “Manual entry”.",
-"camDenied": "Allow camera access for this site in the phone settings",
-"camFail": "Could not start the camera",
-"reading": "⏳ Reading…",
-"photoFail": "No barcode was read from the photo. Take it closer and sharper without glare, or use “Manual entry”.",
-"photoOpen": "Could not open the photo",
-"empty": "No entries yet. Scan the first set.",
-"merchant": "Supplier",
-"sar": "SAR",
-"howScan": "Scan",
-"howManual": "Manual",
-"edit": "Edit",
-"del": "Delete",
-"confirmDel": "Delete this entry?",
-"more": "Show more ({n})",
-"noExport": "⚠️ There are no entries to export",
-"noXlsx": "⚠️ The Excel tool did not load. Check the internet and reopen the page (your entries are safe).",
-"shareFail": "⚠️ Could not send. Use “Export Excel” and then send the file.",
-"confirmWipe": "Delete all entries ({n}) from this phone?\nThis cannot be undone. Export the Excel file first if you have not.",
-"wiped": "All entries deleted"
-},
-"ur": {
-"title": "سیٹ کے ٹکڑوں کی گنتی",
-"branch": "تحلیہ برانچ (803)",
-"entries": "اندراج",
-"cam": "📷 سیٹ کا بارکوڈ اسکین کریں",
-"bcPh": "یا ریڈر سے / خود لکھیں",
-"bcLabel": "بارکوڈ",
-"next": "آگے",
-"photo": "🖼 تصویر سے",
-"manual": "✍️ خود درج کریں",
-"again": "محفوظ کرنے کے بعد اگلے سیٹ کے لیے کیمرہ کھلے",
-"sup": "تاجر (سپلائر) نمبر",
-"model": "ماڈل",
-"price": "قیمت",
-"qtyLabel": "سیٹ میں ٹکڑوں کی تعداد",
-"qnPh": "یا کوئی اور تعداد لکھیں",
-"qnLabel": "دوسری تعداد",
-"save": "✔ محفوظ کریں",
-"cancel": "منسوخ کریں",
-"recent": "حالیہ اندراجات",
-"export": "⬇️ ایکسل فائل بنائیں",
-"share": "📤 فائل بھیجیں",
-"wipe": "🗑 سب مٹا دیں",
-"foot": "اندراجات صرف اسی موبائل اور اسی براؤزر میں محفوظ ہیں۔ ایکسل فائل وقت پر نکالتے رہیں۔ لنک واٹس ایپ کے اندر نہ کھولیں، Safari یا Chrome میں کھولیں۔",
-"editManual": "دستی اندراج میں ترمیم",
-"newManual": "دستی اندراج",
-"badCode": "⚠️ «{x}» درست بارکوڈ نہیں (15 ہندسے ہونے چاہئیں)۔ دوبارہ اسکین کریں۔",
-"already": "⚠️ پہلے درج ہو چکا ہے: {p} ({time})۔ تعداد بدل کر محفوظ کریں، یا منسوخ دبائیں۔",
-"not99": "توجہ: یہ بارکوڈ 99 پر ختم نہیں ہوتا — یقین کر لیں کہ یہ سیٹ ہے۔",
-"needSup": "تاجر نمبر لکھیں (ہندسے)",
-"needModel": "ماڈل لکھیں",
-"needPrice": "قیمت لکھیں (صفر سے زیادہ)",
-"needQty": "ٹکڑوں کی تعداد چنیں یا لکھیں (1 سے 99)",
-"sameRow": "اسی تاجر، ماڈل اور قیمت کی ایک اور سطر موجود ہے ({p})",
-"manualDup": "⚠️ یہ ماڈل پہلے درج ہو چکا ہے: {p}۔ اسے {q} کرنے کے لیے «محفوظ کریں» دوبارہ دبائیں، نئی سطر نہیں بنے گی۔",
-"storeFail": "موبائل میں محفوظ نہیں ہو سکا (میموری بھری ہے یا پرائیویٹ براؤزنگ)۔ کچھ محفوظ نہیں ہوا۔",
-"saved": "✔ محفوظ ہو گیا: {p} — {label}",
-"savedPrev": "✔ پچھلا محفوظ ہو گیا: {p}",
-"noCam": "اس براؤزر میں کیمرہ دستیاب نہیں۔ لنک Safari یا Chrome میں کھولیں۔",
-"aim": "بارکوڈ کو سیدھا خانے کے اندر رکھیں اور موبائل قریب لائیں",
-"closeCam": "کیمرہ بند کریں",
-"timeout": "بارکوڈ نہیں پڑھا گیا۔ موبائل قریب لائیں اور روشنی بہتر کریں، یا «خود درج کریں» استعمال کریں۔",
-"camDenied": "موبائل کی سیٹنگز سے اس ویب سائٹ کو کیمرے کی اجازت دیں",
-"camFail": "کیمرہ نہیں چل سکا",
-"reading": "⏳ پڑھا جا رہا ہے…",
-"photoFail": "تصویر سے بارکوڈ نہیں پڑھا گیا۔ قریب سے، صاف اور بغیر چمک کے تصویر لیں، یا «خود درج کریں» استعمال کریں۔",
-"photoOpen": "تصویر نہیں کھل سکی",
-"empty": "ابھی کوئی اندراج نہیں۔ پہلا سیٹ اسکین کریں۔",
-"merchant": "تاجر",
-"sar": "ریال",
-"howScan": "اسکین",
-"howManual": "دستی",
-"edit": "ترمیم",
-"del": "حذف",
-"confirmDel": "یہ اندراج حذف کریں؟",
-"more": "مزید دکھائیں ({n})",
-"noExport": "⚠️ برآمد کرنے کے لیے کوئی اندراج نہیں",
-"noXlsx": "⚠️ ایکسل ٹول لوڈ نہیں ہوا۔ انٹرنیٹ چیک کر کے صفحہ دوبارہ کھولیں (اندراجات محفوظ ہیں)۔",
-"shareFail": "⚠️ فائل نہیں بھیجی جا سکی۔ «ایکسل فائل بنائیں» سے فائل نکال کر بھیجیں۔",
-"confirmWipe": "اس موبائل سے تمام اندراجات ({n}) مٹا دیں؟\nیہ واپس نہیں آئیں گے۔ اگر ایکسل فائل نہیں نکالی تو پہلے نکالیں۔",
-"wiped": "تمام اندراجات مٹا دیے گئے"
-}
+ ar: {title: 'عدّ الأطقم', shot: 'صوّر الباركود', total: 'سجّلت', send: '📤 أرسل الملف', type: '✍️ اكتب بيدك', list: '📋 القائمة',
+  howMany: 'كم قطعة؟', other: 'عدد آخر', back: '↩ رجوع', next: 'التالي', saveFile: '⬇️ حفظ ملف Excel', wipe: '🗑 مسح الكل',
+  done: '✔ تم', pcs: '{n} قطع', fix: '✏️ غلط؟ صحّح', was: 'سجّلته من قبل: {n}', notSet: 'تأكد: هل هذا طقم؟',
+  sup: 'رقم التاجر؟', model: 'رقم الموديل؟', price: 'السعر؟', need: 'اكتب هنا أولًا',
+  aim: 'ضع الباركود داخل المربع', cant: '✍️ لا يقرأ؟', close: '✖ رجوع', bad: 'لم يُقرأ صح. صوّره مرة أخرى',
+  camNo: 'اسمح للكاميرا ثم اضغط مرة أخرى', camFail: 'الكاميرا لا تعمل. افتح الرابط في Safari أو Chrome', storeFail: 'لم يُحفظ! الجوال ممتلئ أو المتصفح خاص',
+  empty: 'لا يوجد شيء بعد', del: 'تحذف هذا؟', wipeQ: 'تمسح الكل ({n})؟ لن يرجع.', noTool: 'لا يوجد إنترنت لعمل الملف. شغّله ثم أعد فتح الصفحة', sendFail: 'لم يُرسل. اضغط «القائمة» ثم «حفظ ملف Excel»', merchant: 'تاجر'},
+ en: {title: 'Set count', shot: 'Scan barcode', total: 'Saved', send: '📤 Send the file', type: '✍️ Type it', list: '📋 List',
+  howMany: 'How many pieces?', other: 'Other number', back: '↩ Back', next: 'Next', saveFile: '⬇️ Save Excel file', wipe: '🗑 Delete all',
+  done: '✔ Done', pcs: '{n} pieces', fix: '✏️ Wrong? Fix', was: 'Already saved: {n}', notSet: 'Check: is this a set?',
+  sup: 'Supplier number?', model: 'Model number?', price: 'Price?', need: 'Type here first',
+  aim: 'Put the barcode in the box', cant: '✍️ Not reading?', close: '✖ Back', bad: 'Not read well. Scan again',
+  camNo: 'Allow the camera, then press again', camFail: 'Camera not working. Open the link in Safari or Chrome', storeFail: 'NOT saved! Phone is full or private browsing',
+  empty: 'Nothing yet', del: 'Delete this?', wipeQ: 'Delete all ({n})? Cannot be undone.', noTool: 'No internet to make the file. Connect and reopen the page', sendFail: 'Not sent. Press “List” then “Save Excel file”', merchant: 'Supplier'},
+ ur: {title: 'سیٹ گنتی', shot: 'بارکوڈ اسکین کریں', total: 'محفوظ', send: '📤 فائل بھیجیں', type: '✍️ خود لکھیں', list: '📋 فہرست',
+  howMany: 'کتنے ٹکڑے؟', other: 'دوسری تعداد', back: '↩ واپس', next: 'آگے', saveFile: '⬇️ ایکسل فائل رکھیں', wipe: '🗑 سب مٹائیں',
+  done: '✔ ہو گیا', pcs: '{n} ٹکڑے', fix: '✏️ غلط؟ ٹھیک کریں', was: 'پہلے لکھا تھا: {n}', notSet: 'دیکھ لیں: کیا یہ سیٹ ہے؟',
+  sup: 'تاجر نمبر؟', model: 'ماڈل نمبر؟', price: 'قیمت؟', need: 'پہلے یہاں لکھیں',
+  aim: 'بارکوڈ کو خانے کے اندر رکھیں', cant: '✍️ نہیں پڑھتا؟', close: '✖ واپس', bad: 'ٹھیک نہیں پڑھا۔ دوبارہ اسکین کریں',
+  camNo: 'کیمرے کی اجازت دیں پھر دوبارہ دبائیں', camFail: 'کیمرہ نہیں چلتا۔ لنک Safari یا Chrome میں کھولیں', storeFail: 'محفوظ نہیں ہوا! موبائل بھرا ہے یا پرائیویٹ براؤزنگ',
+  empty: 'ابھی کچھ نہیں', del: 'یہ مٹائیں؟', wipeQ: 'سب مٹائیں ({n})؟ واپس نہیں آئے گا۔', noTool: 'فائل بنانے کے لیے انٹرنیٹ نہیں۔ چلا کر صفحہ دوبارہ کھولیں', sendFail: 'نہیں بھیجی گئی۔ «فہرست» پھر «ایکسل فائل رکھیں» دبائیں', merchant: 'تاجر'}
 };
 let lang = 'ar';
 try{ const v = localStorage.getItem(LKEY); if(TXT[v]) lang = v; } catch(_){}
-const tr = (k, a) => TXT[lang][k].replace(/\{(\w+)\}/g, (m, n) => a && n in a ? a[n] : m);
-let warnFn = null, whatFn = null;
-const setWarn = f => { warnFn = f; $('warn').textContent = f ? f() : ''; };
-let items = load(), cur = null, shown = PAGE, confirmDup = '';
+const tr = (k, n) => TXT[lang][k].replace('{n}', n);
 
-function load(){
-  try{ const a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; }
-  catch(_){ return []; }
-}
-function store(a){
-  try{ localStorage.setItem(KEY, JSON.stringify(a)); items = a; return true; }
-  catch(_){ return false; }
-}
+function load(){ try{ const a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(_){ return []; } }
+function store(a){ try{ localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch(_){ return false; } }
 const digits = s => String(s || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
 const clean = s => digits(s).replace(/\s+/g, '');
 const p2 = n => String(n).padStart(2, '0');
 const stamp = t => { const d = new Date(t); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); };
 const el = (tag, text, cls) => { const e = document.createElement(tag); if(text !== undefined) e.textContent = text; if(cls) e.className = cls; return e; };
-const pieces = q => lang === 'en' ? q + (q === 1 ? ' piece' : ' pieces') : lang === 'ur' ? q + (q === 1 ? ' ٹکڑا' : ' ٹکڑے')
-  : q === 1 ? 'قطعة واحدة' : q === 2 ? 'قطعتان' : q <= 10 ? q + ' قطع' : q + ' قطعة';
 const manualKey = r => [r.sup, String(r.model).toUpperCase(), Number(r.price)].join('|');
 
-let toastT = 0;
-function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3500); }
+let cur = null, last = null, step = 0, typed = '', view = 'home', msgKey = '';
+function show(v){ view = v; for(const s of ['home', 'pick', 'ask', 'list']) $(s).hidden = s !== v; window.scrollTo(0, 0); }
+function say(k){ msgKey = k; $('msg').textContent = k ? tr(k) : ''; }
 
-// ---------- شاشة العدد ----------
-QUICK.forEach(q => { const b = el('button', String(q)); b.type = 'button'; b.dataset.q = q; b.setAttribute('aria-pressed', 'false');
-  b.onclick = () => { $('qn').value = ''; pick(q); }; $('qty').appendChild(b); });
-function pick(q){ cur.qty = q; $('eerr').textContent = ''; for(const b of $('qty').children) b.setAttribute('aria-pressed', String(Number(b.dataset.q) === q)); }
-$('qn').oninput = () => { const v = clean($('qn').value); pick(/^[0-9]{1,2}$/.test(v) ? Number(v) : 0); };
-
-// rec: سطر موجود للتعديل، أو {how, bc} لإدخال جديد
-function open(rec, note, via){  // note: دالة تُرجع نص التنبيه باللغة الحالية
-  cur = {id: rec.id || null, how: rec.how, bc: rec.bc || '', qty: 0, via: via || ''};
-  confirmDup = '';
-  $('home').hidden = true; $('entry').hidden = false; $('toast').hidden = true;
-  const m = rec.how === 'm';
-  $('mfields').hidden = !m;
-  $('what').textContent = '';
-  whatFn = m ? () => tr(rec.id ? 'editManual' : 'newManual') : null;
-  if(m) $('what').textContent = whatFn();
-  else $('what').appendChild(el('span', rec.bc, 'code'));
-  $('sup').value = rec.sup || ''; $('model').value = rec.model || ''; $('price').value = rec.price === undefined ? '' : String(rec.price);
-  setWarn(note || null); $('eerr').textContent = '';
-  $('qn').value = rec.qty && !QUICK.includes(rec.qty) ? String(rec.qty) : '';
-  pick(rec.qty || 0);
-  window.scrollTo(0, 0);
-  if(m && !rec.id) $('sup').focus();
+// ---------- الرئيسية ----------
+function doneBox(){
+  if(!last) return null;
+  const box = el('div', undefined, 'done');
+  box.appendChild(el('div', tr('done') + ' — ' + tr('pcs', last.qty), 'big'));
+  const b = el('button', tr('fix')); b.type = 'button';
+  b.onclick = () => { const r = load().find(x => x.id === last.id); if(r){ closeCamera(); openPick(r, last.via); } };
+  box.appendChild(b);
+  return box;
 }
-function close(){ cur = null; $('entry').hidden = true; $('home').hidden = false; }
+function home(){
+  cur = null; show('home');
+  const items = load(), d = doneBox();
+  $('done').textContent = ''; if(d) $('done').appendChild(d);
+  $('n').textContent = items.length;
+  $('send').hidden = !items.length;
+}
 
-// باركود من الكاميرا أو الصورة أو القارئ
+// ---------- كم قطعة؟ (الضغط على الرقم يحفظ مباشرة) ----------
+QUICK.forEach(q => { const b = el('button', String(q)); b.type = 'button'; b.dataset.q = q; b.onclick = () => commit(q); $('nums').appendChild(b); });
+['1','2','3','4','5','6','7','8','9','⌫','0','✔'].forEach(k => { const b = el('button', k); b.type = 'button'; b.dataset.k = k;
+  if(k === '✔') b.className = 'green';
+  b.onclick = () => {
+    if(k === '✔'){ if(Number(typed) >= 1) commit(Number(typed)); return; }
+    typed = k === '⌫' ? typed.slice(0, -1) : (typed + k).replace(/^0+/, '').slice(0, 2);
+    $('disp').textContent = typed;
+  };
+  $('pad').appendChild(b); });
+$('other').onclick = () => { typed = ''; $('disp').textContent = ''; $('keys').hidden = false; $('nums').hidden = true; $('other').hidden = true; };
+
+function sameRow(rec){
+  return load().find(r => r.id !== rec.id && (rec.how === 's' ? r.how === 's' && r.bc === rec.bc : r.how === 'm' && manualKey(r) === manualKey(rec)));
+}
+function openPick(rec, via){
+  cur = Object.assign({how: 's', bc: '', sup: '', model: '', price: ''}, rec, {via});
+  say(''); show('pick'); paintPick();
+  $('keys').hidden = true; $('nums').hidden = false; $('other').hidden = false;
+}
+function paintPick(){
+  const old = cur.qty ? cur : sameRow(cur);
+  $('note').textContent = old && old.qty ? tr('was', old.qty) : cur.how === 's' && !cur.bc.endsWith('99') ? tr('notSet') : '';
+  $('code').textContent = cur.how === 's' ? cur.bc : cur.sup + ' • ' + cur.model + ' • ' + cur.price;
+  for(const b of $('nums').children) b.setAttribute('aria-pressed', String(!!old && Number(b.dataset.q) === old.qty));
+}
+function commit(q){
+  if(!cur) return;
+  const items = load(), same = sameRow(cur);
+  const id = cur.id || (same && same.id) || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+  const rec = {id, how: cur.how, bc: cur.bc, sup: cur.sup, model: cur.model, price: cur.price, qty: q, t: Date.now()};
+  // إن عُدّل سطر حتى صار مطابقًا لآخر، يبقى سطر واحد
+  const next = items.filter(r => r.id !== id && !(same && r.id === same.id)); next.push(rec);
+  if(!store(next)){ say('storeFail'); return; }
+  const via = cur.via;
+  last = {id, qty: q, via};
+  try{ navigator.vibrate && navigator.vibrate(80); } catch(_){}
+  if(via === 'list') return openList();
+  home();
+  if(via === 'cam') camera();  // فورًا للطقم التالي
+}
+$('back1').onclick = () => { const via = cur && cur.via; if(via === 'list') openList(); else home(); };
+
+// ---------- الكتابة باليد: سؤال واحد في كل شاشة ----------
+const STEPS = ['sup', 'model', 'price'];
+function openType(rec, via){
+  closeCamera(); say('');
+  cur = Object.assign({how: 'm', bc: '', sup: '', model: '', price: ''}, rec, {via});
+  step = 0; paintAsk();
+}
+function paintAsk(){
+  const k = STEPS[step], f = $('field');
+  show('ask');
+  $('askq').textContent = tr(k);
+  f.value = cur[k] === undefined ? '' : String(cur[k]);
+  f.inputMode = k === 'sup' ? 'numeric' : k === 'price' ? 'decimal' : 'text';
+  f.autocapitalize = 'characters'; f.dir = 'ltr';
+  f.focus();
+}
+function nextAsk(){
+  const k = STEPS[step]; let v = $('field').value.trim();
+  if(k === 'sup'){ v = clean(v); if(!/^[0-9]{1,6}$/.test(v)) return say('need'); }
+  if(k === 'price'){ v = clean(v).replace(/[٫,]/g, '.'); if(!/^[0-9]+(\.[0-9]+)?$/.test(v) || !(Number(v) > 0)) return say('need'); v = Number(v); }
+  if(!v) return say('need');
+  cur[k] = v; say('');
+  if(++step < STEPS.length) return paintAsk();
+  $('field').blur();
+  const c = cur; openPick(c, c.via);
+}
+$('next').onclick = nextAsk;
+$('field').onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); nextAsk(); } };
+$('back2').onclick = () => { say(''); if(step > 0){ step--; paintAsk(); } else if(cur.via === 'list') openList(); else home(); };
+$('type').onclick = () => openType({}, 'home');
+
+// ---------- قراءة الباركود ----------
 function gotCode(raw, via){
   const code = clean(raw);
-  $('herr').textContent = '';
-  if(!code) return;
-  if(!CODE_RE.test(code)){ $('herr').textContent = tr('badCode', {x: code.slice(0, 30)}); return; }
-  items = load();
-  const old = items.find(r => r.how === 's' && r.bc === code);
-  if(old) open(old, () => tr('already', {p: pieces(old.qty), time: '\u2066' + stamp(old.t).replace(/-/g, '\u2011') + '\u2069'}), via);
-  else open({how: 's', bc: code}, code.endsWith('99') ? null : () => tr('not99'), via);
+  if(!CODE_RE.test(code)){ home(); say('bad'); return; }
+  const old = load().find(r => r.how === 's' && r.bc === code);
+  openPick(old || {how: 's', bc: code}, via);
 }
+// قارئ الباركود الخارجي يعمل بلا خانة ظاهرة: يكتب أرقامًا ثم Enter
+let buf = '', bufT = 0;
+document.addEventListener('keydown', e => {
+  if(view === 'ask' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(Date.now() - bufT > 600) buf = '';
+  bufT = Date.now();
+  if(e.key === 'Enter'){ if(buf.length >= 8){ e.preventDefault(); closeCamera(); gotCode(buf, 'home'); } buf = ''; }
+  else if(e.key.length === 1) buf += e.key;
+});
 
-$('save').onclick = () => {
-  if(!cur) return;
-  const err = (k, a) => { $('eerr').textContent = '⚠️ ' + tr(k, a); };
-  items = load();
-  const rec = {how: cur.how, bc: cur.bc, sup: '', model: '', price: ''};
-  if(cur.how === 'm'){
-    rec.sup = clean($('sup').value); rec.model = $('model').value.trim();
-    const price = clean($('price').value).replace(/[٫,]/g, '.');
-    if(!/^[0-9]{1,6}$/.test(rec.sup)) return err('needSup');
-    if(!rec.model) return err('needModel');
-    if(!/^[0-9]+(\.[0-9]+)?$/.test(price) || !(Number(price) > 0)) return err('needPrice');
-    rec.price = Number(price);
-  }
-  if(!(cur.qty >= 1)) return err('needQty');
-  rec.qty = cur.qty; rec.t = Date.now();
-  let id = cur.id;
-  const same = items.find(r => r.id !== id && (rec.how === 's' ? r.how === 's' && r.bc === rec.bc : r.how === 'm' && manualKey(r) === manualKey(rec)));
-  if(same){
-    if(id) return err('sameRow', {p: pieces(same.qty)});
-    const k = same.id + ':' + rec.qty;
-    if(confirmDup !== k){ confirmDup = k; setWarn(() => tr('manualDup', {p: pieces(same.qty), q: rec.qty})); return; }
-    id = same.id;
-  }
-  rec.id = id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
-  const next = items.filter(r => r.id !== rec.id); next.push(rec);
-  if(!store(next)) return err('storeFail');
-  const via = cur.via, label = rec.how === 's' ? rec.bc : rec.sup + ' / ' + rec.model;
-  close(); render(); toast(tr('saved', {p: pieces(rec.qty), label}));
-  if(via === 'cam' && $('again').checked) camera(tr('savedPrev', {p: pieces(rec.qty)}));
-  else if(via === 'field') $('bc').focus();
-};
-$('cancel').onclick = () => { const via = cur && cur.via; close(); if(via === 'field') $('bc').focus(); };
-$('manual').onclick = () => open({how: 'm'});
-
-const fromField = () => { const v = $('bc').value; $('bc').value = ''; gotCode(v, 'field'); };
-$('bcgo').onclick = fromField;
-$('bc').onkeydown = e => { if(e.key === 'Enter' || e.key === 'Tab' && $('bc').value){ e.preventDefault(); fromField(); } };
-
-// ---------- الكاميرا ----------
-let scanning = false;
-async function camera(savedNote){
-  if(scanning) return;
-  scanning = true; $('herr').textContent = '';
-  try{ const code = await scan(savedNote); if(code) gotCode(code, 'cam'); }
-  catch(e){ $('herr').textContent = '⚠️ ' + (e.message || tr('camFail')); }
-  scanning = false;
-}
-$('cam').onclick = () => camera('');
-async function scan(savedNote){
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error(tr('noCam'));
+let stopCam = null;
+function closeCamera(){ if(stopCam) stopCam(); }
+async function camera(){
+  if(stopCam) return;
+  say('');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ say('camFail'); return; }
   const ov = el('div'); ov.id = 'scanov';
   const video = el('video'); video.setAttribute('playsinline', ''); video.muted = true;
-  const aim = el('div', undefined, 'aim'), bar = el('div', undefined, 'bar');
-  if(savedNote) bar.appendChild(el('div', savedNote, 'saved'));
-  bar.appendChild(el('div', tr('aim')));
-  const cancel = el('button', tr('closeCam')); cancel.type = 'button';
-  bar.appendChild(cancel); ov.append(video, aim, bar); document.body.appendChild(ov);
-  let stream = null, closed = false, timer = 0, limit = 0, resolveFn;
-  const done = new Promise(r => { resolveFn = r; });
-  const finish = v => { if(closed) return; closed = true; clearTimeout(timer); clearTimeout(limit);
-    if(stream) stream.getTracks().forEach(t => t.stop()); ov.remove(); resolveFn(v); };
-  cancel.onclick = () => finish(null);
-  limit = setTimeout(() => { $('herr').textContent = tr('timeout'); finish(null); }, 45000);
+  const top = el('div', undefined, 'top'), bar = el('div', undefined, 'bar');
+  top.appendChild(doneBox() || el('div', tr('aim'), 'hint'));
+  const cant = el('button', tr('cant')), close = el('button', tr('close')); cant.type = close.type = 'button';
+  bar.append(cant, close); ov.append(video, el('div', undefined, 'aim'), top, bar); document.body.appendChild(ov);
+  let stream = null, closed = false, timer = 0, limit = 0;
+  const stop = () => { if(closed) return; closed = true; stopCam = null; clearTimeout(timer); clearTimeout(limit);
+    if(stream) stream.getTracks().forEach(t => t.stop()); ov.remove(); };
+  stopCam = stop;
+  close.onclick = () => { stop(); home(); };
+  cant.onclick = () => openType({}, 'home');
+  limit = setTimeout(() => { stop(); home(); }, 120000);  // لا تبقى الكاميرا مفتوحة بلا عمل
   try{
     stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}}, audio: false});
   } catch(e){
-    finish(null);
-    throw new Error(tr(e && e.name === 'NotAllowedError' ? 'camDenied' : 'camFail'));
+    if(!closed){ stop(); home(); say(e && e.name === 'NotAllowedError' ? 'camNo' : 'camFail'); }
+    return;
   }
-  if(closed){ stream.getTracks().forEach(t => t.stop()); return done; }
+  if(closed){ stream.getTracks().forEach(t => t.stop()); return; }
   video.srcObject = stream;
   try{ await video.play(); } catch(_){}
   try{ await stream.getVideoTracks()[0].applyConstraints({advanced: [{focusMode: 'continuous'}]}); } catch(_){}
@@ -791,86 +622,50 @@ async function scan(savedNote){
       let code = null;
       try{
         if(native){ const r = await native.detect(canvas); const hit = r.find(x => CODE_RE.test(x.rawValue)); code = hit ? hit.rawValue : null; }
-        // القارئ الداخلي يعمل على كل الأجهزة (Safari بلا BarcodeDetector)، ويسند قارئ الجهاز كل ثالث لقطة
         if(!code && (!native || ++frames % 3 === 0)) code = window.Code93.scanFrame(window.Code93.toGray(c2.getImageData(0, 0, w, h).data, w * h), w, h, {want: CODE_RE});
       } catch(_){}
-      if(code && !closed){ try{ navigator.vibrate && navigator.vibrate(60); } catch(_){} return finish(code); }
+      if(code && !closed){ try{ navigator.vibrate && navigator.vibrate(60); } catch(_){} stop(); return gotCode(code, 'cam'); }
     }
     if(!closed) timer = setTimeout(tick, 120);
   };
   tick();
-  return done;
 }
+$('shot').onclick = () => camera();
 
-// ---------- من صورة ----------
-$('photo').onclick = () => { $('file').value = ''; $('file').click(); };
-$('file').onchange = async () => {
-  const f = $('file').files && $('file').files[0]; if(!f) return;
-  const b = $('photo'); b.disabled = true; b.textContent = tr('reading'); $('herr').textContent = '';
-  try{
-    await new Promise(r => setTimeout(r, 60));
-    const code = await readPhoto(f);
-    if(code) gotCode(code, 'photo');
-    else $('herr').textContent = tr('photoFail');
-  } catch(e){ $('herr').textContent = '⚠️ ' + ((e && e.message) || tr('photoOpen')); }
-  b.disabled = false; b.textContent = tr('photo');
-};
-async function readPhoto(file){
-  let bmp = null;
-  try{ bmp = await createImageBitmap(file); } catch(_){}
-  if(!bmp){
-    const url = URL.createObjectURL(file), im = new Image(); im.src = url;
-    try{ await im.decode(); } catch(_){ URL.revokeObjectURL(url); throw new Error(tr('photoOpen')); }
-    bmp = im; setTimeout(() => URL.revokeObjectURL(url), 5000);
-  }
-  const W = bmp.width || bmp.naturalWidth, H = bmp.height || bmp.naturalHeight, k = Math.min(1, 3000 / Math.max(W, H)), w = Math.round(W * k), h = Math.round(H * k);
-  if(!w || !h) throw new Error(tr('photoOpen'));
-  try{
-    if(window.BarcodeDetector && (await BarcodeDetector.getSupportedFormats()).includes('code_93')){
-      const hit = (await new BarcodeDetector({formats: ['code_93']}).detect(bmp)).find(x => CODE_RE.test(x.rawValue));
-      if(hit) return hit.rawValue;
-    }
-  } catch(_){}
-  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-  const g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(bmp, 0, 0, w, h);
-  return window.Code93.scanPhotoGray(window.Code93.toGray(g.getImageData(0, 0, w, h).data, w * h), w, h, {want: CODE_RE});
-}
-
-// ---------- القائمة ----------
-function render(){
-  $('n').textContent = items.length;
-  const list = $('list'); list.textContent = '';
-  const sorted = items.slice().sort((a, b) => b.t - a.t);
-  if(!sorted.length) list.appendChild(el('p', tr('empty'), 'note'));
-  sorted.slice(0, shown).forEach(r => {
+// ---------- القائمة (للتعديل والحذف) ----------
+function openList(){
+  cur = null; say(''); show('list');
+  const items = load().sort((a, b) => b.t - a.t), rows = $('rows');
+  rows.textContent = '';
+  if(!items.length) rows.appendChild(el('p', tr('empty'), 'total'));
+  items.forEach(r => {
     const row = el('div', undefined, 'it'), t = el('div', undefined, 't');
-    if(r.how === 's') t.appendChild(el('span', r.bc, 'code'));
-    else { t.appendChild(el('bdi', r.model)); t.appendChild(el('small', tr('merchant') + ' ' + r.sup + ' • ' + r.price + ' ' + tr('sar'))); }
-    t.appendChild(el('small', tr(r.how === 's' ? 'howScan' : 'howManual') + ' • ' + stamp(r.t)));
+    t.appendChild(el('bdi', r.how === 's' ? r.bc : r.model));
+    t.appendChild(el('small', (r.how === 's' ? '' : tr('merchant') + ' ' + r.sup + ' • ' + r.price + ' • ') + stamp(r.t)));
     const ed = el('button', '✏️'), del = el('button', '🗑'); ed.type = del.type = 'button';
-    ed.setAttribute('aria-label', tr('edit')); del.setAttribute('aria-label', tr('del'));
-    ed.onclick = () => open(r);
-    del.onclick = () => {
-      if(!confirm(tr('confirmDel') + '\n' + (r.how === 's' ? r.bc : r.sup + ' / ' + r.model) + ' — ' + pieces(r.qty))) return;
-      if(!store(load().filter(x => x.id !== r.id))) return;
-      if(cur && cur.id === r.id) close();
-      render();
-    };
-    row.append(t, el('div', String(r.qty), 'q'), ed, del); list.appendChild(row);
+    ed.onclick = () => r.how === 's' ? openPick(r, 'list') : openType(r, 'list');
+    del.onclick = () => { if(!confirm(tr('del') + '\n' + (r.how === 's' ? r.bc : r.model))) return;
+      if(store(load().filter(x => x.id !== r.id))){ if(last && last.id === r.id) last = null; openList(); } };
+    row.append(el('div', String(r.qty), 'n'), t, ed, del); rows.appendChild(row);
   });
-  $('more').hidden = sorted.length <= shown;
-  $('more').textContent = tr('more', {n: sorted.length - shown});
+  $('send2').hidden = $('save').hidden = $('wipe').hidden = !items.length;
 }
-$('more').onclick = () => { shown += 100; render(); };
+$('showlist').onclick = openList;
+$('back3').onclick = home;
+$('wipe').onclick = () => {
+  const n = load().length;
+  if(!n || !confirm(tr('wipeQ', n))) return;
+  try{ localStorage.removeItem(KEY); } catch(_){}
+  last = null; home();
+};
 
-// ---------- التصدير ----------
+// ---------- الملف (أعمدته بالعربية دائمًا) ----------
 function workbook(){
   const head = ['الباركود', 'رقم التاجر', 'الموديل', 'السعر', 'عدد القطع', 'طريقة الإدخال', 'التاريخ والوقت'];
-  const rows = load().slice().sort((a, b) => a.t - b.t).map(r => r.how === 's'
+  const rows = load().sort((a, b) => a.t - b.t).map(r => r.how === 's'
     ? [r.bc, null, null, null, r.qty, 'مسح', stamp(r.t)]
     : [null, r.sup, r.model, Number(r.price), r.qty, 'يدوي', stamp(r.t)]);
   const ws = XLSX.utils.aoa_to_sheet([head].concat(rows));
-  // الباركود ورقم التاجر والموديل نصوص، حتى لا يحذف Excel الأصفار في أولها
   for(let i = 1; i <= rows.length; i++) for(let c = 0; c < 3; c++){ const cell = ws[XLSX.utils.encode_cell({r: i, c})]; if(cell){ cell.t = 's'; cell.z = '@'; } }
   ws['!cols'] = [{wch: 19}, {wch: 11}, {wch: 16}, {wch: 9}, {wch: 10}, {wch: 13}, {wch: 17}];
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'الأطقم');
@@ -878,47 +673,30 @@ function workbook(){
   return wb;
 }
 const fileName = () => 'أطقم التحلية 803 - ' + stamp(Date.now()).replace(':', '') + '.xlsx';
-function ready(){
-  $('xerr').textContent = '';
-  if(!load().length){ $('xerr').textContent = tr('noExport'); return false; }
-  if(!window.XLSX){ $('xerr').textContent = tr('noXlsx'); return false; }
-  return true;
-}
-$('export').onclick = () => { if(ready()) XLSX.writeFile(workbook(), fileName()); };
 const XTYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-try{ $('share').parentNode.hidden = !(navigator.canShare && navigator.canShare({files: [new File(['x'], 'a.xlsx', {type: XTYPE})]})); }
-catch(_){ $('share').parentNode.hidden = true; }
-$('share').onclick = async () => {
-  if(!ready()) return;
+const download = () => { say(''); if(!window.XLSX) return say('noTool'); XLSX.writeFile(workbook(), fileName()); };
+// «أرسل»: يفتح المشاركة (واتساب) مباشرة؛ وإن لم يدعمها الجوال يُحفظ الملف
+async function send(){
+  say('');
+  if(!window.XLSX) return say('noTool');
   const f = new File([XLSX.write(workbook(), {bookType: 'xlsx', type: 'array'})], fileName(), {type: XTYPE});
-  try{ await navigator.share({files: [f]}); }
-  catch(e){ if(!e || e.name !== 'AbortError') $('xerr').textContent = tr('shareFail'); }
-};
+  if(!(navigator.canShare && navigator.canShare({files: [f]}))) return download();
+  try{ await navigator.share({files: [f]}); } catch(e){ if(!e || e.name !== 'AbortError') say('sendFail'); }
+}
+$('send').onclick = send; $('send2').onclick = send; $('save').onclick = download;
 
-$('wipe').onclick = () => {
-  const n = load().length;
-  if(!n) return;
-  if(!confirm(tr('confirmWipe', {n}))) return;
-  try{ localStorage.removeItem(KEY); } catch(_){}
-  items = []; shown = PAGE; close(); render(); toast(tr('wiped'));
-};
-
-try{ $('again').checked = localStorage.getItem(PREF) !== '0'; } catch(_){ $('again').checked = true; }
-$('again').onchange = () => { try{ localStorage.setItem(PREF, $('again').checked ? '1' : '0'); } catch(_){} };
-window.addEventListener('storage', e => { if(e.key === KEY){ items = load(); render(); } });
+// ---------- اللغة ----------
 function applyLang(){
   const root = document.documentElement;
   root.lang = lang; root.dir = lang === 'en' ? 'ltr' : 'rtl';
   document.title = tr('title');
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = tr(e.dataset.t); });
-  document.querySelectorAll('[data-ph]').forEach(e => { e.placeholder = tr(e.dataset.ph); });
-  document.querySelectorAll('[data-al]').forEach(e => { e.setAttribute('aria-label', tr(e.dataset.al)); });
   for(const b of $('langs').children) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-  $('toast').hidden = true; $('herr').textContent = $('eerr').textContent = $('xerr').textContent = '';
-  if(cur){ if(whatFn) $('what').textContent = whatFn(); $('warn').textContent = warnFn ? warnFn() : ''; }
-  render();
+  if(msgKey) say(msgKey);
+  if(view === 'home') home(); else if(view === 'pick') paintPick(); else if(view === 'ask') $('askq').textContent = tr(STEPS[step]); else openList();
 }
 for(const b of $('langs').children) b.onclick = () => { lang = b.dataset.lang; try{ localStorage.setItem(LKEY, lang); } catch(_){} applyLang(); };
+window.addEventListener('storage', e => { if(e.key === KEY && view === 'home') home(); });
 applyLang();
 })();
 </script>
